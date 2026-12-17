@@ -2,9 +2,9 @@
 version: "v0.4"
 
 project:
-  name: "Proof of arXiv:2608.27697 Conjecture 12: Infinitely many sporadic integers with no triangular-number D(n) pair"
+  name: "Proof of Erdős Problem 895 (Hindman Variant, Hajnal 1995): Independent finite-sum sets in triangle-free graphs"
   description: >-
-    A complete, self-contained Lean 4 proof of Conjecture 12 from Bagchi and Zhou-Zheng (arXiv:2608.27697), establishing that infinitely many integers n not congruent to 2 or 5 modulo 9 admit no Diophantine pair of positive triangular numbers with T_a * T_b + n = s^2. Using Fermat descent on odd divisors of x^2 - 2, the proof shows that every odd divisor of T_a or T_b for n = 2 * 7^(6t+2) (which satisfies n ≡ 8 mod 9) is ±1 modulo 8, forcing both triangular numbers to be 0 or 1 modulo 4 and contradicting the square equation modulo 4.
+    A complete, self-contained Lean 4 proof of Hajnal's Hindman finite-sums variant of Erdős Problem 895 (FormalConjectures/ErdosProblems/895.lean, erdos_895.variants.hindman). For every natural number k and all sufficiently large n, every triangle-free simple graph on {1, ..., n} contains an independent set equal to the nonempty finite sums of k strictly increasing positive integers. The proof constructs a maximal shift-idempotent filter via Zorn's lemma, averages the edge relation along the idempotent, rules out triangles in the averaged relation via a three-coordinate word lift, and passes to finite intervals by compactness.
   authors:
     - "Scott Brown"
   license: "Apache-2.0"
@@ -12,43 +12,42 @@ project:
     - "Scott Brown"
 
 classification:
-  arxiv: ["math.NT"]
-  msc2020: ["11D09", "11B83"]
+  arxiv: ["math.CO"]
+  msc2020: ["05D10", "05C55"]
 
 sources:
-  - title: "Diophantine m-tuples of Triangular Numbers"
+  - title: "On some problems in combinatorial set theory"
     authors:
-      - "Sounak Bagchi"
-      - "Christian Zhou-Zheng"
-    id: "arXiv:2608.27697"
+      - "Paul Erdős"
+    id: "https://www.erdosproblems.com/895"
     type: paper
-    location: "Conjecture 12 (sporadic values outside n ≡ 2, 5 mod 9)"
+    location: "Publ. Inst. Math. (Beograd) (N.S.) (1995), 61-65; Hajnal Hindman variant"
     relationship: other
     note: >-
       Original problem source tracked in google-deepmind/formal-conjectures
-      (FormalConjectures/Arxiv/2608.27697/DiophantineTriangularNumbers.lean).
+      (FormalConjectures/ErdosProblems/895.lean).
     author_endorsement: "not-contacted"
-  - title: "Infinitely many sporadic integers without Diophantine triangular pairs via Fermat descent"
+  - title: "Independent finite-sum sets in triangle-free graphs via shift-idempotent filters"
     type: original-proof
     relationship: other
     note: >-
       Original machine-checked Lean 4 proof produced at Presencis Ltd
-      (https://presencis.dev/proofs/arxiv-2608-27697/), using zero sorry, zero native_decide,
+      (https://presencis.dev/proofs/erdos-895-hindman/), using zero sorry, zero native_decide,
       and strictly the three standard axioms [propext, Classical.choice, Quot.sound].
 
 status:
   scope: >-
-    Complete Lean 4 proof of `Arxiv260827697.infinite_sporadic_no_triangular_pair` matching `FormalConjectures/Arxiv/2608.27697/DiophantineTriangularNumbers.lean` verbatim.
+    Complete Lean 4 proof of `Erdos895.erdos_895.variants.hindman` matching `FormalConjectures/ErdosProblems/895.lean` verbatim.
     Zero sorry, zero native_decide, standard axioms only.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
-    - declaration: "Arxiv260827697.infinite_sporadic_no_triangular_pair"
-      file: "SolutionArxiv260827697.lean"
+    - declaration: "Erdos895.erdos_895.variants.hindman"
+      file: "SolutionErdos895Hindman.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator-arxiv-2608-27697.json"
+      comparator_config: "comparator-erdos-895-hindman.json"
 
 automation:
   methods:
