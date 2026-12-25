@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of MathOverflow 352937 (G-bundles over R with isomorphic open-interval slabs)"
+  description: >-
+    A complete, self-contained Lean 4 disproof of the open differential-topology question posed on
+    MathOverflow 352937 (tracked as open in FormalConjectures/Mathoverflow/352937.lean as
+    Mathoverflow352937.exists_equivariant_flow). The question asks whether a smooth G-invariant map
+    f : M -> R on a connected manifold M with a smooth Lie group action, such that all open-interval
+    slabs f^{-1}(I) and f^{-1}(J) are G-equivariantly diffeomorphic over I ~= J, must admit a smooth
+    G-equivariant flow Fl with f(Fl(t, x)) = f(x) + t (equivalently, be a trivial G-bundle).
+    We construct an explicit smooth submersion counterexample M = R^2 \ K where K = {(q_n, n) : n in N}
+    is a discrete closed graph over an enumeration q : N ~= Q, f(x, y) = x, and G = R^* acts smoothly
+    (trivially). Every irrational fiber f^{-1}(sqrt 2) ~= R is connected whereas the rational fiber
+    f^{-1}(q_0) ~= R \ {0} is disconnected, ruling out any continuous flow by the intermediate value
+    theorem. Conversely, for any two open intervals I, J subset R, a smooth Cantor back-and-forth
+    construction (C^infty Franklin theorem via iterated compactly supported bump perturbations
+    converging in every C^k norm) produces a C^infty diffeomorphism phi : I ~= J mapping I cap Q
+    bijectively onto J cap Q, and an explicit locally finite family of pairwise disjoint closed
+    rectangles carrying bump-integral vertical diffeomorphisms lifts phi to a C^infty G-equivariant
+    slab isomorphism Phi : f^{-1}(I) ~= f^{-1}(J).
+  authors:
+    - "Scott Brown"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Scott Brown"
+
+classification:
+  arxiv: ["math.GT", "math.DG"]
+  msc2020: ["57R22", "58A05", "57S15"]
+
+sources:
+  - title: "Is a G-bundle over R a G-fibre bundle?"
+    authors:
+      - "Bedovlat"
+    id: "https://mathoverflow.net/questions/352937/is-a-g-bundle-over-mathbbr-a-g-fibre-bundle"
+    type: other
+    location: "Question 352937 (2020-02-17)"
+    relationship: formalizes
+    note: >-
+      Open question asked by user Bedovlat on MathOverflow (question 352937, 2020-02-17, unanswered
+      with 0 answers as of 2026-12-25) and tracked as open in google-deepmind/formal-conjectures
+      (FormalConjectures/Mathoverflow/352937.lean, Mathoverflow352937.exists_equivariant_flow).
+      This submission constructs the smooth submersion counterexample M = R^2 \ {(q_n, n) : n in N}
+      with f(x, y) = x and proves both non-existence of any smooth flow and existence of C^infty
+      equivariant slab isomorphisms for all open intervals I, J subset R (using a C^infty Cantor
+      back-and-forth base diffeomorphism and a locally finite pairwise-disjoint vertical bump
+      isotopy), formalized in Lean 4 (zero sorry, zero native_decide, strictly
+      [propext, Classical.choice, Quot.sound]). Prior-art check on MathOverflow, arXiv, Palomar
+      Registry, Hexagon, Thsis, and google-deepmind/formal-conjectures on 2026-12-25 found no
+      published or registered answer to MathOverflow 352937; priority uncertainty regarding
+      unpublished work cannot be ruled out exhaustively.
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete Lean 4 disproof of `Mathoverflow352937.not_exists_equivariant_flow`,
+    negating `FormalConjectures/Mathoverflow/352937.lean`
+    (`Mathoverflow352937.exists_equivariant_flow`) verbatim.
+    Zero sorry, zero native_decide, standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Mathoverflow352937.not_exists_equivariant_flow"
+      file: "SolutionMathoverflow352937Disproof.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-mathoverflow-352937-disproof.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted mathematical discovery and Lean 4 formalization"]
+      tool_setup: >-
+        AI-assisted counterexample design and Lean 4 formalization directed, audited, and verified
+        by Scott Brown (Presencis Ltd) on leanprover/lean4:v4.36.0 with Mathlib v4.36.0.
+  notes: >-
+    AI models assisted with counterexample construction, smooth back-and-forth analysis, and
+    Lean 4 formalization under human direction by Scott Brown (Presencis Ltd), with full Lean 4
+    kernel, independent checker (con-ron and nanoda_bin), and Comparator verification against
+    standard axioms only.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Scott Brown"
+  notes: >-
+    Self-assessed by the author: every step of the counterexample (closedness of K, connectedness
+    of M = R^2 \ K, non-existence of a flow via IVT on irrational vs. rational fibers, C^infty
+    Cantor back-and-forth convergence in every C^k norm, and locally finite disjoint vertical
+    bump-integral isotopy) was audited against FormalConjectures/Mathoverflow/352937.lean verbatim.
+    The recorded Palomar Comparator configuration verifies the single declared main result
+    `Mathoverflow352937.not_exists_equivariant_flow` (the negation of
+    `Mathoverflow352937.exists_equivariant_flow`) against the Lean 4.36.0 kernel with standard
+    axioms only (zero sorry, zero native_decide). No external human referee review yet.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Mathoverflow/352937.lean"
+    relationship: "adapts"
+    note: >-
+      Upstream Lean 4 statement of MathOverflow 352937 in Google DeepMind's Formal Conjectures
+      (Mathoverflow352937.exists_equivariant_flow). This submission negates that exact statement
+      verbatim (using the exact definitions of IsOpenInterval and SlabIso) and supplies a complete
+      machine-checked disproof.
+
+acknowledgements: "Mathlib4 contributors, the Lean 4 team, and Google DeepMind Formal Conjectures."
