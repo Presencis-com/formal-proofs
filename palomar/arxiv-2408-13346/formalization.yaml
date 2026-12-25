@@ -82,13 +82,15 @@ review:
   reviewers:
     - "Scott Brown"
   notes: >-
-    Self-assessed by the author: every step of the proof (m_1 >= 2 pre_3 injectivity,
-    disjoint {a, 2a} pairing and exact cancellation d_3(n) <= g_<=1(n) + floor(n/6),
-    Euler recurrence lower bound, shift-maximum Markov upper bound, Selfridge-Straus
-    Vandermonde injectivity, and Kronecker finite certification) was independently audited
-    line by line, matched verbatim against FormalConjectures definitions, and mechanically
-    verified by the Lean 4.36.0 kernel and Palomar Comparator against standard axioms only
-    (zero sorry, zero native_decide). No external human referee review yet.
+    Self-assessed by the author: every step of the proof in SolutionArxiv240813346.lean
+    (m_1 >= 2 pre_3 injectivity, disjoint {a, 2a} pairing and exact cancellation
+    d_3(n) <= g_<=1(n) + floor(n/6), Euler recurrence lower bound, shift-maximum Markov upper
+    bound, Selfridge-Straus Vandermonde injectivity, and Kronecker finite certification) was
+    independently audited line by line and matched verbatim against FormalConjectures
+    definitions. The recorded Palomar Comparator configuration verifies the single declared
+    main result `Arxiv240813346.oddCount_three_ge_distinctCount_three` against the Lean 4.36.0
+    kernel with standard axioms only (zero sorry, zero native_decide). No external human
+    referee review yet.
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2408.13346/PartitionsElementarySymmetric.lean"

@@ -82,11 +82,14 @@ review:
     - "Scott Brown"
   notes: >-
     Self-assessed by the author: the 6-vertex, 4-colour counterexample tournament was
-    independently verified in Python (exhaustively checking all directed cycles of lengths
-    3, 4, 5, 6 and all monochromatic BFS reachability sets), audited against
-    FormalConjectures/Other/SandsSauerWoodrow.lean and FormalConjecturesForMathlib verbatim,
-    and mechanically verified by the Lean 4.36.0 kernel and Palomar Comparator against standard
-    axioms only (zero sorry, zero native_decide). No external human referee review yet.
+    independently checked in Python (exhaustively checking all directed cycles of lengths
+    3, 4, 5, 6 and all monochromatic BFS reachability sets) and audited against
+    FormalConjectures/Other/SandsSauerWoodrow.lean and FormalConjecturesForMathlib verbatim.
+    The recorded Palomar Comparator configuration verifies the single declared main result
+    `SandsSauerWoodrow.sands_sauer_woodrow_rainbow_cycle_false` (the negation of
+    `SandsSauerWoodrow.sands_sauer_woodrow.variants.rainbow_cycle`) against the Lean 4.36.0
+    kernel with standard axioms only (zero sorry, zero native_decide). No external human
+    referee review yet.
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Other/SandsSauerWoodrow.lean"

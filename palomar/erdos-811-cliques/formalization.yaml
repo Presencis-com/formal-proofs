@@ -98,12 +98,14 @@ review:
   reviewers:
     - "Scott Brown"
   notes: >-
-    Self-assessed by the author: every construction and analytic bound (lexicographic power
-    reduction, weak 2-Sidon bound, random-permutation balanced blow-up with finite first-moment
-    counting, diametral-swap 2-factorization, K_{21} balanced 10-coloring, 3 x K_{19} blow-up for
-    q = 8, 7 x K_{31} coset blow-up for q = 9, and pure-kernel GMP-bitmask soundness proofs) was
-    independently audited and mechanically verified by the Lean 4.36.0 kernel and Palomar
-    Comparator against standard axioms only (zero sorry, zero native_decide). No external
+    Self-assessed by the author: every construction and analytic bound in
+    SolutionErdos811Cliques.lean (lexicographic power reduction, weak 2-Sidon bound,
+    random-permutation balanced blow-up with finite first-moment counting, diametral-swap
+    2-factorization, K_{21} balanced 10-coloring, 3 x K_{19} blow-up for q = 8, 7 x K_{31}
+    coset blow-up for q = 9, and pure-kernel GMP-bitmask soundness proofs) was independently
+    audited by the author. The recorded Palomar Comparator configuration verifies the single
+    declared main result `Erdos811.erdos_811.variants.cliques_conjecture` against the Lean
+    4.36.0 kernel with standard axioms only (zero sorry, zero native_decide). No external
     human referee review yet.
 
 related_formalizations:
