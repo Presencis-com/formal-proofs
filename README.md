@@ -1,6 +1,6 @@
 # Presencis Formal Proofs
 
-Self-contained, machine-checked Lean 4 (`v4.36.0` + `Mathlib v4.36.0`) formalizations of open mathematical conjectures tracked in [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures), published by [Presencis Research, Development & Engineering](https://presencis.dev/).
+Self-contained, machine-checked Lean (`v4.36.0` + `Mathlib v4.36.0`) formalizations of open mathematical conjectures tracked in [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures), published by [Presencis Research, Development & Engineering](https://presencis.dev/).
 
 Every proof uses **zero `sorry`**, **zero `native_decide`**, and strictly the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), structured for mechanical verification with `lake comparator` and the [Palomar Registry](https://palomar-registry.org/).
 
@@ -29,6 +29,13 @@ Every proof uses **zero `sorry`**, **zero `native_decide`**, and strictly the th
 lake exe cache get
 lake build
 ```
+
+## Canonical Ledger, Datasets & Commissions
+
+- **Verified Proof Ledger:** https://presencis.dev/proofs/ (`https://presencis.dev/ledger.json`)
+- **Private Verification Corpus Commitment (`SHA-256` Merkle Root):** https://presencis.dev/corpus-anchor.json
+- **Hugging Face Dataset:** https://huggingface.co/datasets/presencis/verified-proof-ledger
+- **Hard-Problem Commissions:** [Discovery & Combinatorial Optimization](https://presencis.dev/commissions/discovery/) · [Formal Verification & AI Assurance](https://presencis.dev/commissions/formal-verification/)
 
 ## License
 
